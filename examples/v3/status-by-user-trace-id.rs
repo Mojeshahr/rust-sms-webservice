@@ -19,12 +19,15 @@ fn main() -> Result<(), Box<dyn Error>> {
     });
 
     let response: ureq::serde_json::Value =
-        ureq::post("https://api.sms-webservice.com/api/V3/StatusByUserTraceId")
+        ureq::post("https://www.payam-resan.com/api/V3/StatusByUserTraceId")
             .send_json(payload)?
             .into_json()?;
 
     if response["Success"] != true {
-        eprintln!("ناموفق. کد {}: {}", response["ErrorCode"], response["Error"]);
+        eprintln!(
+            "ناموفق. کد {}: {}",
+            response["ErrorCode"], response["Error"]
+        );
         std::process::exit(1);
     }
 
@@ -36,7 +39,11 @@ fn main() -> Result<(), Box<dyn Error>> {
             continue;
         }
 
-        println!("{}: {}", message["UserTraceId"], message["Status"].as_str().unwrap_or(""));
+        println!(
+            "{}: {}",
+            message["UserTraceId"],
+            message["Status"].as_str().unwrap_or("")
+        );
     }
 
     Ok(())

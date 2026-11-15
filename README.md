@@ -69,6 +69,8 @@ PHP و Python و Node و C# نمی‌شود صفر وابستگی داشت. یک
 | [token-list.rs](examples/v3/token-list.rs) | `TokenList` | فهرست قالب‌ها |
 | [send-token-single.rs](examples/v3/send-token-single.rs) | `SendTokenSingle` | ارسال قالب به یک شماره |
 | [send-token-single-get.rs](examples/v3/send-token-single-get.rs) | `SendTokenSingle` | همان، با `GET` |
+| [send-token-single-concat-param.rs](examples/v3/send-token-single-concat-param.rs) | `SendTokenSingleConcatParam` | مقادیر قالب در رشته `p` با جداکننده نقطه‌ویرگول |
+| [send-token-single-concat-param-get.rs](examples/v3/send-token-single-concat-param-get.rs) | `SendTokenSingleConcatParam` | همان، با `GET` |
 | [send-token-multi.rs](examples/v3/send-token-multi.rs) | `SendTokenMulti` | یک قالب، چند گیرنده |
 | [status-by-id.rs](examples/v3/status-by-id.rs) | `StatusById` | وضعیت با شناسه سامانه |
 | [status-by-user-trace-id.rs](examples/v3/status-by-user-trace-id.rs) | `StatusByUserTraceId` | وضعیت با شناسه خودتان |

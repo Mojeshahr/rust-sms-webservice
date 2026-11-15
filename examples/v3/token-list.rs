@@ -20,17 +20,24 @@ fn main() -> Result<(), Box<dyn Error>> {
     });
 
     let response: ureq::serde_json::Value =
-        ureq::post("https://api.sms-webservice.com/api/V3/TokenList")
+        ureq::post("https://www.payam-resan.com/api/V3/TokenList")
             .send_json(payload)?
             .into_json()?;
 
     if response["Success"] != true {
-        eprintln!("ناموفق. کد {}: {}", response["ErrorCode"], response["Error"]);
+        eprintln!(
+            "ناموفق. کد {}: {}",
+            response["ErrorCode"], response["Error"]
+        );
         std::process::exit(1);
     }
 
     for template in response["Result"].as_array().unwrap_or(&vec![]) {
-        let sendable = if template["Status"] == 2 { "قابل ارسال" } else { "قابل ارسال نیست" };
+        let sendable = if template["Status"] == 2 {
+            "قابل ارسال"
+        } else {
+            "قابل ارسال نیست"
+        };
         println!(
             "{} ({}): {}",
             template["Key"].as_str().unwrap_or(""),

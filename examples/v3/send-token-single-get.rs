@@ -16,7 +16,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let api_key = std::env::var("PAYAM_RESAN_API_KEY")?;
 
     let response: ureq::serde_json::Value =
-        ureq::get("https://api.sms-webservice.com/api/V3/SendTokenSingle")
+        ureq::get("https://www.payam-resan.com/api/V3/SendTokenSingle")
             .query("ApiKey", &api_key)
             .query("TemplateKey", "verifycode")
             .query("Destination", "9121112222")
@@ -25,7 +25,10 @@ fn main() -> Result<(), Box<dyn Error>> {
             .into_json()?;
 
     if response["Success"] != true {
-        eprintln!("ناموفق. کد {}: {}", response["ErrorCode"], response["Error"]);
+        eprintln!(
+            "ناموفق. کد {}: {}",
+            response["ErrorCode"], response["Error"]
+        );
         std::process::exit(1);
     }
 

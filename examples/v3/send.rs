@@ -17,17 +17,19 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     // متد query دقیقاً یک بار encode می‌کند. اگر متن را خودتان هم پیش از این
     // encode کنید، پیامک با نویسه‌های %D8 به گوشی می‌رسد.
-    let response: ureq::serde_json::Value =
-        ureq::get("https://api.sms-webservice.com/api/V3/Send")
-            .query("ApiKey", &api_key)
-            .query("Sender", &sender)
-            .query("Text", "کد تأیید شما ۱۲۳۴۵۶ است")
-            .query("Recipients", "9121112222,9121113333")
-            .call()?
-            .into_json()?;
+    let response: ureq::serde_json::Value = ureq::get("https://www.payam-resan.com/api/V3/Send")
+        .query("ApiKey", &api_key)
+        .query("Sender", &sender)
+        .query("Text", "کد تأیید شما ۱۲۳۴۵۶ است")
+        .query("Recipients", "9121112222,9121113333")
+        .call()?
+        .into_json()?;
 
     if response["Success"] != true {
-        eprintln!("ناموفق. کد {}: {}", response["ErrorCode"], response["Error"]);
+        eprintln!(
+            "ناموفق. کد {}: {}",
+            response["ErrorCode"], response["Error"]
+        );
         std::process::exit(1);
     }
 

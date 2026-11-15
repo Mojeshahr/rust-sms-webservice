@@ -53,6 +53,14 @@ name = "send-token-single-get"
 path = "examples/v3/send-token-single-get.rs"
 
 [[example]]
+name = "send-token-single-concat-param"
+path = "examples/v3/send-token-single-concat-param.rs"
+
+[[example]]
+name = "send-token-single-concat-param-get"
+path = "examples/v3/send-token-single-concat-param-get.rs"
+
+[[example]]
 name = "send-token-multi"
 path = "examples/v3/send-token-multi.rs"
 

@@ -68,6 +68,8 @@ exception is `TokenList`, which the sandbox does not implement.
 | [token-list.rs](examples/v3/token-list.rs) | `TokenList` | The account's templates |
 | [send-token-single.rs](examples/v3/send-token-single.rs) | `SendTokenSingle` | Send a template to one number |
 | [send-token-single-get.rs](examples/v3/send-token-single-get.rs) | `SendTokenSingle` | The same, over `GET` |
+| [send-token-single-concat-param.rs](examples/v3/send-token-single-concat-param.rs) | `SendTokenSingleConcatParam` | Template values in one semicolon-separated `p` string |
+| [send-token-single-concat-param-get.rs](examples/v3/send-token-single-concat-param-get.rs) | `SendTokenSingleConcatParam` | The same, over `GET` |
 | [send-token-multi.rs](examples/v3/send-token-multi.rs) | `SendTokenMulti` | One template, many recipients |
 | [status-by-id.rs](examples/v3/status-by-id.rs) | `StatusById` | Status by the service's id |
 | [status-by-user-trace-id.rs](examples/v3/status-by-user-trace-id.rs) | `StatusByUserTraceId` | Status by your own id |
