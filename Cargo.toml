@@ -75,3 +75,109 @@ path = "examples/v3/status-by-user-trace-id.rs"
 [[example]]
 name = "get-inbox"
 path = "examples/v3/get-inbox.rs"
+
+# V4 uses a version prefix so the existing V3 example names stay unchanged.
+
+[[example]]
+name = "v4-campaign-draft-finalize"
+path = "examples/v4/campaign-draft-finalize.rs"
+
+[[example]]
+name = "v4-campaign-draft"
+path = "examples/v4/campaign-draft.rs"
+
+[[example]]
+name = "v4-campaign-get"
+path = "examples/v4/campaign-get.rs"
+
+[[example]]
+name = "v4-campaign-recipients"
+path = "examples/v4/campaign-recipients.rs"
+
+[[example]]
+name = "v4-campaign-search"
+path = "examples/v4/campaign-search.rs"
+
+[[example]]
+name = "v4-campaign-submit"
+path = "examples/v4/campaign-submit.rs"
+
+[[example]]
+name = "v4-get-account-info"
+path = "examples/v4/get-account-info.rs"
+
+[[example]]
+name = "v4-get-inbox"
+path = "examples/v4/get-inbox.rs"
+
+[[example]]
+name = "v4-get-token"
+path = "examples/v4/get-token.rs"
+
+[[example]]
+name = "v4-phonebook-contacts-remove"
+path = "examples/v4/phonebook-contacts-remove.rs"
+
+[[example]]
+name = "v4-phonebook-contacts"
+path = "examples/v4/phonebook-contacts.rs"
+
+[[example]]
+name = "v4-phonebook-group-with-contacts"
+path = "examples/v4/phonebook-group-with-contacts.rs"
+
+[[example]]
+name = "v4-phonebook-group"
+path = "examples/v4/phonebook-group.rs"
+
+[[example]]
+name = "v4-phonebook-groups"
+path = "examples/v4/phonebook-groups.rs"
+
+[[example]]
+name = "v4-send-bulk"
+path = "examples/v4/send-bulk.rs"
+
+[[example]]
+name = "v4-send-multiple"
+path = "examples/v4/send-multiple.rs"
+
+[[example]]
+name = "v4-send-otp"
+path = "examples/v4/send-otp.rs"
+
+[[example]]
+name = "v4-send-token-multi"
+path = "examples/v4/send-token-multi.rs"
+
+[[example]]
+name = "v4-send-token-single-concat-param-get"
+path = "examples/v4/send-token-single-concat-param-get.rs"
+
+[[example]]
+name = "v4-send-token-single-concat-param"
+path = "examples/v4/send-token-single-concat-param.rs"
+
+[[example]]
+name = "v4-send-token-single-get"
+path = "examples/v4/send-token-single-get.rs"
+
+[[example]]
+name = "v4-send-token-single"
+path = "examples/v4/send-token-single.rs"
+
+[[example]]
+name = "v4-send-voice-otp"
+path = "examples/v4/send-voice-otp.rs"
+
+[[example]]
+name = "v4-send"
+path = "examples/v4/send.rs"
+
+[[example]]
+name = "v4-status-by-id"
+path = "examples/v4/status-by-id.rs"
+
+[[example]]
+name = "v4-status-by-user-trace-id"
+path = "examples/v4/status-by-user-trace-id.rs"
