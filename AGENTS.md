@@ -1,7 +1,7 @@
 # Working with this repository
 
 You are looking at runnable Rust examples for the **Payam Resan** SMS web
-service (`www.payam-resan.com`, API V3), an Iranian SMS provider. Someone is
+service (`www.payam-resan.com`, API V3 and V4), an Iranian SMS provider. Someone is
 probably asking you to add SMS to their project.
 
 Copy the example that matches the method, adapt it, and keep the rules below.
@@ -20,6 +20,43 @@ and answering proves the key and the connection.
 
 Edition 2021. One dependency: `ureq` with the `json` feature.
 
+## V4 examples
+
+V3 examples keep their existing Cargo names. V4 files live in `examples/v4/`
+and run as `cargo run --example v4-<name>`; start with `v4-get-account-info`.
+Keep the same blocking `ureq`, JSON payload, and response-check patterns.
+Every request in both versions sends the `source-app: fsc-rust` header.
+
+The numbered rules below describe V3. For V4, follow these differences:
+
+- The base is `https://www.payam-resan.com/uapi/v4`; append `/sandbox` for
+  testing. `SendMultiple` is unavailable in that sandbox.
+- JSON uses `apiKey`, `success`, `errorCode`, `error`, `moreInfo`, and `result`.
+  Template GET requests use `ApiKey`, `TemplateKey`, `Destination`, and `P1`
+  through `P10` or `P`; JSON template values use `p1` through `p10` or `p`.
+- Message and trace ids are strings. Keep phone numbers as `i64`; do not
+  convert V4 ids to integers. Amounts are in rials.
+- `Send` is `POST` with a recipient array. `GetAccountInfo` returns the lines
+  permitted for the key. `GetToken` lists templates; it does not issue a login
+  token. Approved templates have `status: 2`.
+- `SendOtp` and `SendVoiceOtp` accept a 4–8 digit code without a custom
+  template. Error `20` is the account's OTP quota, separate from HTTP `429`.
+  The single-template methods have no input `userTraceId`; use `SendTokenMulti`
+  when tracking is required.
+- `GetInbox` marks returned messages as read; persist them immediately.
+  The sender field is `from`. Phonebook writes can return row `errors` even
+  with `success: true`; inspect them.
+- Scheduling uses Tehran local time, `YYYY-MM-DDTHH:mm:ss`, without `Z` or
+  an offset. `sendTime: null` means immediate sending.
+- `campaign/draft` estimates without sending. Finalization keeps the draft
+  on failure; `campaign/submit` deletes its new draft on failure. Fetch
+  recipients after `recipientsSeeded: true`, starting at page 1. Campaign
+  recipient statuses use their own table, separate from `StatusById`.
+
+Template examples optionally read `PAYAM_RESAN_TEMPLATE_KEY` (default:
+`verifycode`). Group and campaign examples read `PAYAM_RESAN_GROUP_ID` and
+`PAYAM_RESAN_CAMPAIGN_ID` where needed. See `.env.example`.
+
 ## Rule 1: `ureq`, blocking, and why not `reqwest`
 
 `ureq` is blocking on purpose. `reqwest` would drag in an async runtime, and an
@@ -33,8 +70,9 @@ If the user's project is already async on `reqwest`, keep the payload and the
 ## Rule 2: `cargo run --example <name>` and the `[[example]]` blocks
 
 Cargo only discovers examples directly under `examples/`. These live one level
-down in `examples/v3/`, because a version is a folder here as in every other
-language repository — so each one is declared by hand in `Cargo.toml`.
+down in `examples/v3/` and `examples/v4/`, because a version is a folder here
+as in every other language repository — so each one is declared by hand in
+`Cargo.toml`.
 
 If you add a method, add the file **and** the `[[example]]` block. Forgetting
 the second is the usual mistake, and the symptom is
@@ -42,8 +80,9 @@ the second is the usual mistake, and the symptom is
 
 ## Rule 3: `Success`, never the HTTP status
 
-The service answers `200` to everything, including a wrong key, an empty account
-and a malformed body.
+All V3 and V4 operations document `200`, `429`, and `default` responses.
+HTTP `200` may report an API failure. A non-2xx response may not have the
+normal envelope. V4 uses lowercase `success`.
 
 ```rust
 if response["Success"] != true {
@@ -75,7 +114,7 @@ Read them back with `.as_i64()`, never `.as_u32()` or a cast that narrows.
 The examples deserialize into `ureq::serde_json::Value` rather than typed
 structs, because a struct per method would put twenty lines of declarations in
 front of four lines of API. In a real project, typed structs with `serde` are
-the better choice — keep `i64` for every id.
+the better choice — keep `i64` for V3 ids and strings for V4 ids.
 
 ## Rule 5: set a timeout
 
@@ -106,6 +145,7 @@ methods, where the key sits in the URL and lands in the web server log and the
 |---|---|---|
 | one text to many people | `SendBulk` | `send-bulk` |
 | a different text per person | `SendMultiple` | `send-multiple` |
+| a template with semicolon parameters | `SendTokenSingleConcatParam` | `send-token-single-concat-param` example |
 | a one-time password or code | `SendTokenSingle` | `send-token-single` |
 | a template to many people | `SendTokenMulti` | `send-token-multi` |
 | delivery status | `StatusByUserTraceId` | `status-by-user-trace-id` |
@@ -128,8 +168,9 @@ error `100`, resending blind may send twice; `StatusByUserTraceId` is the only
 safe way to learn whether the message was registered. `StatusCode` of `8` there
 means the id is not in the account, so it is safe to send again.
 
-`SendTokenSingle` is the exception: it has no such input, so its `UserTraceId`
-comes back null. If a trace id is needed for an OTP, use `SendTokenMulti` with a
+The single-template methods have no `UserTraceId` input. `SendTokenSingle`
+returns null; the concat method's response field is nullable and determined by
+the service. If a trace id is needed for an OTP, use `SendTokenMulti` with a
 single recipient.
 
 `.query()` encodes exactly once — pre-encode as well and the message arrives
@@ -155,17 +196,18 @@ which is Persian prose meant for humans and can change.
 
 ## Rule 11: `GetInbox` consumes what it returns
 
-The service hands over each incoming message **once**. Never call it from a
-request handler: every request consumes unread messages permanently. It belongs
-in a scheduled task that writes straight to storage.
+Each V3 `GetInbox` call retrieves the current entire inbox and permanently
+removes the returned messages. A later call cannot retrieve them again. Never
+call it from a request handler: every request consumes unread messages
+permanently. It belongs in a scheduled task that writes straight to storage.
 
 The sender field is called `Form`, not `From`. That is the service's spelling.
 
 ## Testing without spending credit
 
 Replace `V3` with `V3SandBox` in the URL. No message is sent and no credit is
-spent. `TokenList` is not implemented there and answers `404`, which `ureq`
-surfaces as a transport error.
+spent. `TokenList` returns mock templates in the sandbox; use production for
+the account's real templates.
 
 The sandbox is a simulator, not a mirror of the account: credit is always
 `1234567`, sender lines are invented, and **it accepts any key**. Success there
