@@ -25,6 +25,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     let response: ureq::serde_json::Value =
         ureq::post("https://www.payam-resan.com/api/V3/SendTokenSingleConcatParam")
+            .set("source-app", "fsc-rust")
             .send_json(payload)?
             .into_json()?;
 
@@ -36,7 +37,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         std::process::exit(1);
     }
 
-    // این متد UserTraceId در ورودی ندارد، پس در پاسخ null برمی‌گردد. اگر شناسه
+    // این متد در ورودی UserTraceId ندارد؛ فیلد پاسخ UserTraceId nullable است و مقدارش را سرویس تعیین می‌کند. اگر شناسه
     // پی‌گیری لازم دارید، SendTokenMulti را حتی برای یک گیرنده هم می‌شود به کار برد.
     for message in response["Result"].as_array().unwrap_or(&vec![]) {
         println!("شناسه {} از خط {}", message["Id"], message["Sender"]);

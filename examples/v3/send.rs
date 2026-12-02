@@ -18,6 +18,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     // متد query دقیقاً یک بار encode می‌کند. اگر متن را خودتان هم پیش از این
     // encode کنید، پیامک با نویسه‌های %D8 به گوشی می‌رسد.
     let response: ureq::serde_json::Value = ureq::get("https://www.payam-resan.com/api/V3/Send")
+        .set("source-app", "fsc-rust")
         .query("ApiKey", &api_key)
         .query("Sender", &sender)
         .query("Text", "کد تأیید شما ۱۲۳۴۵۶ است")

@@ -34,6 +34,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     let response: ureq::serde_json::Value =
         ureq::post("https://www.payam-resan.com/api/V3/SendMultiple")
+            .set("source-app", "fsc-rust")
             .send_json(payload)?
             .into_json()?;
 

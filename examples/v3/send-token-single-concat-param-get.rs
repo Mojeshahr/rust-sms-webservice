@@ -20,6 +20,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     let response: ureq::serde_json::Value =
         ureq::get("https://www.payam-resan.com/api/V3/SendTokenSingleConcatParam")
+            .set("source-app", "fsc-rust")
             .query("ApiKey", &api_key)
             .query("TemplateKey", "postcode")
             .query("Destination", "9121112222")
